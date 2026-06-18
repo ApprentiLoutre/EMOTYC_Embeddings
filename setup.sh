@@ -6,7 +6,6 @@ cd "$(dirname "$0")"
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 VENV_DIR="${VENV_DIR:-.venv}"
 MODEL_DIR="${MODEL_DIR:-models}"
-TEXTS_XLSX_SOURCE="${TEXTS_XLSX_SOURCE:-/workspaces/workspace/Eval-EMOTYC/golds/emotexttokids_gold_flat.xlsx}"
 CREATE_VENV="${CREATE_VENV:-1}"
 DOWNLOAD_ONNX_REPO="${DOWNLOAD_ONNX_REPO:-1}"
 
@@ -124,16 +123,10 @@ download_gitlab_file "trainer_state.json"
 
 mkdir -p data results
 
-if [ -f "$TEXTS_XLSX_SOURCE" ]; then
-  python scripts/build_texts_from_xlsx.py \
-    --xlsx "$TEXTS_XLSX_SOURCE" \
-    --output data/example_texts.txt \
-    --column TEXT
-elif [ -f data/example_texts.txt ]; then
+if [ -f data/example_texts.txt ]; then
   echo "Using existing data/example_texts.txt"
 else
-  echo "No TEXT corpus generated: $TEXTS_XLSX_SOURCE was not found." >&2
-  echo "Set TEXTS_XLSX_SOURCE=/path/to/emotexttokids_gold_flat.xlsx and rerun setup.sh." >&2
+  echo "Missing data/example_texts.txt. The repository should include this corpus file." >&2
 fi
 
 echo

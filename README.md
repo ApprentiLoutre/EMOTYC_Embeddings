@@ -39,17 +39,7 @@ Par défaut, `setup.sh` télécharge :
 
 Le script ne télécharge pas `optimizer.pt`, `rng_state.pth`, `scheduler.pt` ni les autres états d'entraînement lourds, car ils ne sont pas nécessaires pour l'inférence représentationnelle.
 
-`setup.sh` construit aussi `data/example_texts.txt` depuis la colonne `TEXT` de `emotexttokids_gold_flat.xlsx` quand le fichier source est disponible. Le chemin source par défaut est :
-
-```text
-/workspaces/workspace/Eval-EMOTYC/golds/emotexttokids_gold_flat.xlsx
-```
-
-Tu peux le remplacer avec :
-
-```bash
-TEXTS_XLSX_SOURCE=/path/to/emotexttokids_gold_flat.xlsx bash setup.sh
-```
+Le dépôt inclut `data/example_texts.txt`, qui contient une phrase par ligne extraite de la colonne `TEXT` du corpus gold `emotexttokids_gold_flat.xlsx`. Le fichier Excel source n'est pas nécessaire pour exécuter l'expérience.
 
 ## Lancer le test
 
@@ -66,7 +56,7 @@ python scripts/test_embedding_hypothesis.py \
   --per-sample-output results/per_sample.csv
 ```
 
-Le fichier `data/example_texts.txt` contient une phrase par ligne, extraite de la colonne `TEXT` du corpus gold. Le script accepte aussi un autre `.txt` avec un texte par ligne ou un `.jsonl` avec un champ `text`.
+Le script accepte aussi un autre `.txt` avec un texte par ligne ou un `.jsonl` avec un champ `text`.
 
 ## Mémoire sur Tesla T4
 
