@@ -5,4 +5,4 @@ sentencepiece>=0.2.0
 numpy>=1.24
 tqdm>=4.66
 requests>=2.31
-
+openpyxl>=3.1.0

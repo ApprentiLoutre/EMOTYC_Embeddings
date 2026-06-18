@@ -6,6 +6,7 @@ cd "$(dirname "$0")"
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 VENV_DIR="${VENV_DIR:-.venv}"
 MODEL_DIR="${MODEL_DIR:-models}"
+TEXTS_XLSX_SOURCE="${TEXTS_XLSX_SOURCE:-/workspaces/workspace/Eval-EMOTYC/golds/emotexttokids_gold_flat.xlsx}"
 CREATE_VENV="${CREATE_VENV:-1}"
 DOWNLOAD_ONNX_REPO="${DOWNLOAD_ONNX_REPO:-1}"
 
@@ -123,14 +124,16 @@ download_gitlab_file "trainer_state.json"
 
 mkdir -p data results
 
-if [ ! -f data/example_texts.txt ]; then
-  cat > data/example_texts.txt <<'EOF'
-Je suis vraiment heureux de voir que tout s'est bien passe.
-Elle avait peur de rentrer seule apres la dispute.
-Ce message est neutre et decrit simplement une situation.
-Il ressentait une grande fierte apres avoir termine son projet.
-La remarque l'a mise mal a l'aise devant toute la classe.
-EOF
+if [ -f "$TEXTS_XLSX_SOURCE" ]; then
+  python scripts/build_texts_from_xlsx.py \
+    --xlsx "$TEXTS_XLSX_SOURCE" \
+    --output data/example_texts.txt \
+    --column TEXT
+elif [ -f data/example_texts.txt ]; then
+  echo "Using existing data/example_texts.txt"
+else
+  echo "No TEXT corpus generated: $TEXTS_XLSX_SOURCE was not found." >&2
+  echo "Set TEXTS_XLSX_SOURCE=/path/to/emotexttokids_gold_flat.xlsx and rerun setup.sh." >&2
 fi
 
 echo

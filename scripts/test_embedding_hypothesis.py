@@ -18,15 +18,6 @@ from tqdm import tqdm
 from transformers import AutoModel, AutoModelForSequenceClassification, AutoTokenizer
 
 
-DEFAULT_TEXTS = [
-    "Je suis vraiment heureux de voir que tout s'est bien passe.",
-    "Elle avait peur de rentrer seule apres la dispute.",
-    "Ce message est neutre et decrit simplement une situation.",
-    "Il ressentait une grande fierte apres avoir termine son projet.",
-    "La remarque l'a mise mal a l'aise devant toute la classe.",
-]
-
-
 @dataclass(frozen=True)
 class ModelPaths:
     base: Path
@@ -44,7 +35,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--emotyc1-model", type=Path, default=None)
     parser.add_argument("--emotyc2-model", type=Path, default=None)
     parser.add_argument("--tokenizer", type=Path, default=None)
-    parser.add_argument("--texts-file", type=Path, default=None)
+    parser.add_argument("--texts-file", type=Path, default=Path("data/example_texts.txt"))
     parser.add_argument("--jsonl-text-field", default="text")
     parser.add_argument("--output", type=Path, default=Path("results/report.json"))
     parser.add_argument("--per-sample-output", type=Path, default=None)
@@ -82,10 +73,7 @@ def resolve_paths(args: argparse.Namespace) -> ModelPaths:
     )
 
 
-def read_texts(path: Path | None, text_field: str) -> list[str]:
-    if path is None:
-        return DEFAULT_TEXTS
-
+def read_texts(path: Path, text_field: str) -> list[str]:
     if path.suffix.lower() == ".jsonl":
         texts: list[str] = []
         with path.open("r", encoding="utf-8") as handle:
@@ -458,4 +446,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

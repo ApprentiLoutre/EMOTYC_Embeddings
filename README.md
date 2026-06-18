@@ -39,6 +39,18 @@ Par défaut, `setup.sh` télécharge :
 
 Le script ne télécharge pas `optimizer.pt`, `rng_state.pth`, `scheduler.pt` ni les autres états d'entraînement lourds, car ils ne sont pas nécessaires pour l'inférence représentationnelle.
 
+`setup.sh` construit aussi `data/example_texts.txt` depuis la colonne `TEXT` de `emotexttokids_gold_flat.xlsx` quand le fichier source est disponible. Le chemin source par défaut est :
+
+```text
+/workspaces/workspace/Eval-EMOTYC/golds/emotexttokids_gold_flat.xlsx
+```
+
+Tu peux le remplacer avec :
+
+```bash
+TEXTS_XLSX_SOURCE=/path/to/emotexttokids_gold_flat.xlsx bash setup.sh
+```
+
 ## Lancer le test
 
 ```bash
@@ -54,7 +66,7 @@ python scripts/test_embedding_hypothesis.py \
   --per-sample-output results/per_sample.csv
 ```
 
-Pour un vrai test, remplace `data/example_texts.txt` par un corpus représentatif. Le fichier peut être un `.txt` avec un texte par ligne ou un `.jsonl` avec un champ `text`.
+Le fichier `data/example_texts.txt` contient une phrase par ligne, extraite de la colonne `TEXT` du corpus gold. Le script accepte aussi un autre `.txt` avec un texte par ligne ou un `.jsonl` avec un champ `text`.
 
 ## Mémoire sur Tesla T4
 
@@ -86,4 +98,3 @@ mean_diff_emotyc2_minus_emotyc1
 ```
 
 Une valeur positive signifie que `EMOTYC_2` est en moyenne plus éloigné de `CamemBERT-base` que `EMOTYC_1`, donc que l'hypothèse est soutenue sur le corpus testé.
-
