@@ -1,0 +1,68 @@
+{
+  "hypothesis": "P is supported when distances from CamemBERT-base to EMOTYC_1 are lower than distances from CamemBERT-base to EMOTYC_2.",
+  "settings": {
+    "device": "cuda",
+    "dtype": "torch.float32",
+    "batch_size": 32,
+    "max_length": 256,
+    "pooling": "mean",
+    "layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "bootstrap_samples": 2000,
+    "seed": 13
+  },
+  "models": {
+    "base": "models/camembert-base",
+    "emotyc1": "models/EMOTYC_1_original",
+    "emotyc2": "models/EMOTYC_2_original",
+    "tokenizer": "models/camembert-base"
+  },
+  "n_texts": 27911,
+  "metrics": {
+    "cosine_distance": {
+      "base_to_emotyc1_mean": 0.4291369915008545,
+      "base_to_emotyc1_median": 0.43273675441741943,
+      "base_to_emotyc1_std": 0.03112649731338024,
+      "base_to_emotyc2_mean": 0.6516541242599487,
+      "base_to_emotyc2_median": 0.6812005043029785,
+      "base_to_emotyc2_std": 0.09944184869527817,
+      "mean_diff_emotyc2_minus_emotyc1": 0.22251713275909424,
+      "median_diff_emotyc2_minus_emotyc1": 0.24844205379486084,
+      "proportion_texts_supporting_p": 0.961162265773351,
+      "bootstrap_95ci_mean_diff": [
+        0.22145261950790882,
+        0.22362600080668926
+      ],
+      "supports_p_by_mean": true
+    },
+    "rmse": {
+      "base_to_emotyc1_mean": 0.1499284952878952,
+      "base_to_emotyc1_median": 0.15060830116271973,
+      "base_to_emotyc1_std": 0.008851900696754456,
+      "base_to_emotyc2_mean": 0.20567919313907623,
+      "base_to_emotyc2_median": 0.21516136825084686,
+      "base_to_emotyc2_std": 0.029477747157216072,
+      "mean_diff_emotyc2_minus_emotyc1": 0.05575067549943924,
+      "median_diff_emotyc2_minus_emotyc1": 0.06444127857685089,
+      "proportion_texts_supporting_p": 0.9412418043065458,
+      "bootstrap_95ci_mean_diff": [
+        0.0554442566819489,
+        0.056066330149769784
+      ],
+      "supports_p_by_mean": true
+    }
+  }
+}
